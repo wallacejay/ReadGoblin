@@ -1,0 +1,18 @@
+24 LA PROMESA
+
+PREFACIO VII
+CAPÍTULO I. Los Orígenes de la Teoría 1
+CAPÍTULO II. Transformaciones Canónicas 45
+8.8 Tipos de Neutrinos y Masas 164
+Referencias 250
+
+4 FOUNDATIONS OF MECHANICS
+
+Capítulo I
+Los Orígenes de la Teoría
+
+El desarrollo de la mecánica analítica durante el siglo XIX transformó de manera radical nuestra comprensión de los sistemas dinámicos. Lagrange y Hamilton introdujeron conceptos que permitieron reformular las ecuaciones de Newton en términos de energía y principios variacionales.
+
+26 LA PROMESA
+
+En este contexto, las coordenadas generalizadas y los momentos conjugados constituyen la base del espacio fase. Cada punto en dicho espacio representa un estado completo del sistema físico, cuya evolución temporal está determinada unívocamente por las ecuaciones canónicas.

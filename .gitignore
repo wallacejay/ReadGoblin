@@ -1,0 +1,77 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+eggs/
+*.egg
+.venv/
+venv/
+env/
+.env
+*.log
+logs/
+.readgoblin/
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+
+# PySide6 / Qt
+*.pyc
+
+# PyInstaller
+*.manifest
+*.spec
+!ReadGoblin.spec
+
+# Argos Translate models (large, should be bundled via PyInstaller datas, not committed as loose files)
+*.argosmodel
+argos_models/
+
+# Piper / sherpa-onnx voices (large ONNX, downloaded dynamically)
+*.onnx
+*.onnx.json
+*.onnx.json.bak
+*.json.bak
+voices/*.onnx
+voices/*.onnx.json
+voices/*.tokens.txt
+voices/*.tmp
+voices/*.part
+piper_voices/
+data/
+
+# Piper MIT binary (downloaded from rhasspy/piper releases, bundled via PyInstaller datas)
+piper_bin/
+
+# Test / coverage
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.tox/
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Icon backups
+resources/icons/backup/
+
+# Package manager lockfile (optional local uv)
+uv.lock
+
+# Local diagnostic and benchmark tools
+tools/
+
+

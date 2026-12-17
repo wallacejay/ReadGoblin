@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="24" height="24">
+  <!--
+    Goblin Forge Gear — Settings icon with medieval RPG aesthetic.
+    Iron grey tones + rivets/bolts on teeth and body.
+    Designed to sit on a green button background.
+  -->
+  <defs>
+    <!-- Iron body gradient (top-left highlight → bottom-right shadow) -->
+    <radialGradient id="gfBody" cx="38%" cy="32%" r="68%">
+      <stop offset="0%"   stop-color="#c8c8c8"/>
+      <stop offset="40%"  stop-color="#909090"/>
+      <stop offset="100%" stop-color="#484848"/>
+    </radialGradient>
+    <!-- Teeth gradient (slightly darker than body for depth) -->
+    <radialGradient id="gfTooth" cx="40%" cy="30%" r="65%">
+      <stop offset="0%"   stop-color="#b0b0b0"/>
+      <stop offset="100%" stop-color="#3e3e3e"/>
+    </radialGradient>
+    <!-- Rivet gradient (bright dome on top-left) -->
+    <radialGradient id="gfRivet" cx="28%" cy="22%" r="75%">
+      <stop offset="0%"   stop-color="#e8e8e8"/>
+      <stop offset="55%"  stop-color="#a0a0a0"/>
+      <stop offset="100%" stop-color="#585858"/>
+    </radialGradient>
+    <!-- Inner dark ring gradient -->
+    <radialGradient id="gfInner" cx="40%" cy="35%" r="65%">
+      <stop offset="0%"   stop-color="#606060"/>
+      <stop offset="100%" stop-color="#282828"/>
+    </radialGradient>
+    <!-- Center hole -->
+    <radialGradient id="gfHole" cx="38%" cy="33%" r="65%">
+      <stop offset="0%"   stop-color="#383838"/>
+      <stop offset="100%" stop-color="#101010"/>
+    </radialGradient>
+  </defs>
+
+  <g transform="translate(32,32)">
+
+    <!-- ── 8 Teeth (trapezoidal: wider at base, narrower at tip) ── -->
+    <!-- Each is a rounded rect rotated around the gear center -->
+    <!-- Tooth: base at y=-20, tip at y=-31, width 9 at base → 7 at tip via rx rounding -->
+    <g fill="url(#gfTooth)" stroke="#2a2a2a" stroke-width="1.3" stroke-linejoin="round">
+      <rect x="-4.5" y="-31" width="9" height="12" rx="2" ry="2"/>
+      <rect x="-4.5" y="-31" width="9" height="12" rx="2" ry="2" transform="rotate(45)"/>
+      <rect x="-4.5" y="-31" width="9" height="12" rx="2" ry="2" transform="rotate(90)"/>
+      <rect x="-4.5" y="-31" width="9" height="12" rx="2" ry="2" transform="rotate(135)"/>
+      <rect x="-4.5" y="-31" width="9" height="12" rx="2" ry="2" transform="rotate(180)"/>
+      <rect x="-4.5" y="-31" width="9" height="12" rx="2" ry="2" transform="rotate(225)"/>
+      <rect x="-4.5" y="-31" width="9" height="12" rx="2" ry="2" transform="rotate(270)"/>
+      <rect x="-4.5" y="-31" width="9" height="12" rx="2" ry="2" transform="rotate(315)"/>
+    </g>
+
+    <!-- ── Rivet on each tooth tip (at r≈28, 8 positions) ── -->
+    <g fill="url(#gfRivet)" stroke="#222222" stroke-width="0.8">
+      <circle cx="0"     cy="-27.5" r="2.2"/>
+      <circle cx="19.4"  cy="-19.4" r="2.2"/>
+      <circle cx="27.5"  cy="0"     r="2.2"/>
+      <circle cx="19.4"  cy="19.4"  r="2.2"/>
+      <circle cx="0"     cy="27.5"  r="2.2"/>
+      <circle cx="-19.4" cy="19.4"  r="2.2"/>
+      <circle cx="-27.5" cy="0"     r="2.2"/>
+      <circle cx="-19.4" cy="-19.4" r="2.2"/>
+    </g>
+
+    <!-- ── Main gear body (iron disc) ── -->
+    <circle r="20" fill="url(#gfBody)" stroke="#282828" stroke-width="1.8"/>
+
+    <!-- ── Worn groove ring on body (decorative hammer-mark ring) ── -->
+    <circle r="17.5" fill="none" stroke="#3a3a3a" stroke-width="1" opacity="0.7"/>
+
+    <!-- ── 6 Body rivets/bolts (at r=13.5, every 60°) ── -->
+    <g fill="url(#gfRivet)" stroke="#333333" stroke-width="0.9">
+      <circle cx="0"     cy="-13.5" r="2.5"/>
+      <circle cx="11.7"  cy="-6.75" r="2.5"/>
+      <circle cx="11.7"  cy="6.75"  r="2.5"/>
+      <circle cx="0"     cy="13.5"  r="2.5"/>
+      <circle cx="-11.7" cy="6.75"  r="2.5"/>
+      <circle cx="-11.7" cy="-6.75" r="2.5"/>
+    </g>
+
+    <!-- ── Inner hub ring (dark iron collar) ── -->
+    <circle r="10" fill="url(#gfInner)" stroke="#222222" stroke-width="1.8"/>
+
+    <!-- ── Center bolt hole ── -->
+    <circle r="6.5" fill="url(#gfHole)" stroke="#181818" stroke-width="1.2"/>
+
+    <!-- ── Hex-bolt feel: 3 crossing lines through center hole ── -->
+    <g stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" opacity="0.55">
+      <line x1="-4" y1="-2.3" x2="4"  y2="2.3"/>
+      <line x1="-4" y1="2.3"  x2="4"  y2="-2.3"/>
+      <line x1="0"  y1="-4.6" x2="0"  y2="4.6"/>
+    </g>
+
+  </g>
+</svg>

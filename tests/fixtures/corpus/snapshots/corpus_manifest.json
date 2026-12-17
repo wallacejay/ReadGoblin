@@ -1,0 +1,89 @@
+{
+  "book_historical_toc.txt": {
+    "cleaned_hash": "953d3425cb6ee3d645e03f838caad417a12f571e0f2557f8a250abc1a3461293",
+    "cleaned_len": 805,
+    "paragraphs_count": 12,
+    "headings": [
+      {
+        "index": 6,
+        "title": "4 FOUNDATIONS OF MECHANICS"
+      },
+      {
+        "index": 7,
+        "title": "Capítulo I: Los Orígenes de la Teoría"
+      }
+    ],
+    "warnings_count": 0
+  },
+  "drama_siglo_oro_es.txt": {
+    "cleaned_hash": "8c96a9206209cf97b8517a902c55810783fe48d117c99e5ab151bd471e69b7c4",
+    "cleaned_len": 709,
+    "paragraphs_count": 9,
+    "headings": [
+      {
+        "index": 1,
+        "title": "Jornada Primera"
+      },
+      {
+        "index": 2,
+        "title": "Escena I"
+      },
+      {
+        "index": 7,
+        "title": "Escena II"
+      }
+    ],
+    "warnings_count": 0
+  },
+  "fiction_dialogue_en.txt": {
+    "cleaned_hash": "b27f28fbd6130cd0c8d410e723116b971c40381b1776ee4faf5e2d3dfc70673a",
+    "cleaned_len": 754,
+    "paragraphs_count": 7,
+    "headings": [
+      {
+        "index": 0,
+        "title": "Chapter 1: The Encounter at Dusk"
+      }
+    ],
+    "warnings_count": 0
+  },
+  "paper_quantum.txt": {
+    "cleaned_hash": "ba12308f7a54358aec52fc631ac05f1538efe4258285723d7cee3d7e693bae06",
+    "cleaned_len": 1608,
+    "paragraphs_count": 14,
+    "headings": [
+      {
+        "index": 5,
+        "title": "Abstract"
+      },
+      {
+        "index": 7,
+        "title": "1. Introduction"
+      },
+      {
+        "index": 10,
+        "title": "2. Methodology"
+      }
+    ],
+    "warnings_count": 0
+  },
+  "poetry_and_tables.txt": {
+    "cleaned_hash": "d15021eb1788ef5fd46d8d14d44658efcd96c0ea64055437bde08e6c40502756",
+    "cleaned_len": 740,
+    "paragraphs_count": 8,
+    "headings": [],
+    "warnings_count": 0
+  },
+  "thesis_accents_es.txt": {
+    "cleaned_hash": "64aeff9112b8dfa57016c7c487cecc38168c1e8f2ba297ff35a74521200c4e9c",
+    "cleaned_len": 932,
+    "paragraphs_count": 5,
+    "headings": [
+      {
+        "index": 0,
+        "title": "Capítulo 2: Fundamentos de la Óptica Cuántica"
+      }
+    ],
+    "warnings_count": 0
+  }
+}

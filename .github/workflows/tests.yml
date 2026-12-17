@@ -1,0 +1,123 @@
+name: Windows Test Suite
+
+on:
+  push:
+    branches: [ "**" ]
+  pull_request:
+    branches: [ "**" ]
+
+jobs:
+  test:
+    name: Test on Windows (Python ${{ matrix.python-version }})
+    runs-on: windows-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12"]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Run unit tests
+        env:
+          QT_QPA_PLATFORM: offscreen
+          PYTHONUNBUFFERED: "1"
+        run: |
+          pytest tests/unit -v --tb=short --durations=10 -m "not needs_voices"
+
+  integration-test:
+    name: Integration Tests on Windows (Python ${{ matrix.python-version }})
+    runs-on: windows-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12"]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Run integration tests
+        env:
+          QT_QPA_PLATFORM: offscreen
+          PYTHONUNBUFFERED: "1"
+        run: |
+          pytest tests/integration/ -v --tb=short
+
+  voices-smoke:
+    name: Piper Voice Smoke Test on Windows
+    runs-on: windows-latest
+    timeout-minutes: 15
+    continue-on-error: true
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Cache Piper binary and voices
+        id: cache-piper-voices
+        uses: actions/cache@v4
+        with:
+          path: |
+            piper_bin
+            voices
+          key: piper-2023.11.14-2-amy-low
+
+      - name: Download Piper and voice model (if not cached)
+        if: steps.cache-piper-voices.outputs.cache-hit != 'true'
+        shell: powershell
+        run: |
+          New-Item -ItemType Directory -Force -Path piper_bin, voices
+          Invoke-WebRequest -Uri "https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_windows_amd64.zip" -OutFile "piper.zip"
+          Expand-Archive -Path "piper.zip" -DestinationPath "piper_extracted" -Force
+          if (Test-Path "piper_extracted/piper/piper.exe") {
+            Move-Item -Path "piper_extracted/piper/*" -Destination "piper_bin/" -Force
+          } else {
+            Move-Item -Path "piper_extracted/*" -Destination "piper_bin/" -Force
+          }
+          Remove-Item -Path "piper.zip", "piper_extracted" -Recurse -Force
+          Invoke-WebRequest -Uri "https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_US/amy/low/en_US-amy-low.onnx" -OutFile "voices/en_US-amy-low.onnx"
+          Invoke-WebRequest -Uri "https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_US/amy/low/en_US-amy-low.onnx.json" -OutFile "voices/en_US-amy-low.onnx.json"
+
+      - name: Run needs_voices unit tests
+        env:
+          QT_QPA_PLATFORM: offscreen
+          PYTHONUNBUFFERED: "1"
+        run: |
+          pytest tests/unit -m needs_voices -v

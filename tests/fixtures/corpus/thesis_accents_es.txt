@@ -1,0 +1,10 @@
+Cap´ıtulo 2: Fundamentos de la ´Optica Cu´antica
+
+La interacci´on entre la radiaci´on electromagn´etica y la materia constituye uno de los pilares de la f´ısica moderna. En este cap´ıtulo analizamos la evoluci´on del estado cu´antico bajo el modelo de Jaynes-Cummings.
+
+La deﬁnición de la funci´on de correlaci´on de segundo orden permite evaluar la inﬂuencia de las ﬂuctuaciones cu´anticas y determinar la eﬁciencia del sistema en la emisi´on de fotones individuales. Para ello, consideramos un potencial de la forma 2 V e' 2 V 4 eo en un r´egimen ultrarr´apido.
+
+Como demostraron Boit ´e y colaboradores [12-15], el acoplamiento entre modos electromagn´eticos genera transiciones de fase no lineales. La formulaci´on matem´atica requiere resolver ecuaciones diferenciales con operadores no herm´ıticos.
+
+El c´alculo com-
+putacional de los autovalores revela que la simetr´ıa de paridad protege los estados coherentes frente a la decoherencia ambiental.

@@ -1,0 +1,21 @@
+Phys. Rev. A 999, 000003 (2021)
+https://doi.org/10.5555/PhysRevA.999.000003
+
+Quantum state dynamics and uncertainty in coupled bosonic systems
+
+J. A. Doe, M. Q. Smith, and R. Physicist
+Department of Physics, Institute for Advanced Studies, National Science University, City, Country
+j.doe@university.edu
+
+Abstract
+We study a synthetic perturbative approach to the local quantum uncertainty (LQU) in the quantum Rabi model (QRM), focusing on the qubit-oscillator split at strong and very strong coupling. We show a simple parity rule: if the unperturbed Hamiltonian commutes with the parity operator Π =σ z⊗(−1) n and the drive is parity-odd, the leading correction to the LQU correlation matrix has a zero diagonal.
+
+1. Introduction
+Correlations beyond entanglement, often grouped under the name quantum discord, can signal non-classical behaviour even in separable states.
+We consider a single two-level system coupled to a single bosonic mode, governed by the quantum Rabi Hamiltonian H0 = ωca † a + ωa σz + g σx(a + a † ), with a † , a the bosonic creation and annihilation operators, σx, σz the Pauli operators of the qubit, and g the coupling strength. The expectation value < a† a > scales with the photon number n! for states where (n+1)! remains bounded. The characteristic wavelength is 1.55 \mu m and the effective Planck constant is \hbar = 1.054 x 10^-34 J s.
+
+2. Methodology
+We evaluate the dynamics under parity-odd driving. The correlation functions exhibit robust anti-Jaynes-Cummings oscillations.
+
+1. Author et al., Phys. Rev. Lett. 120, 010401 (2018).
+2. Physicist et al., New J. Phys. 22, 093001 (2020).

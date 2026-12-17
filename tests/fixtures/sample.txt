@@ -1,0 +1,12 @@
+ReadGoblin Sample TXT
+=======================
+
+This is a sample text document for testing.
+
+It contains multiple paragraphs.
+
+Unicode: café, naïve, résumé, piñata.
+
+Accented: áéíóú ñ ü.
+
+End of sample.

@@ -1,0 +1,143 @@
+name: Release Portable (Windows)
+
+# Builds the portable Windows bundle from a clean machine so anyone can audit how it was made.
+#  - Push a tag such as v0.4.0-beta  -> build + attestation + DRAFT GitHub Release (review it, then publish).
+#  - Run manually (Actions tab)      -> build only; the zip is attached as a workflow artifact for testing.
+on:
+  push:
+    tags: [ "v*-beta" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PIPER_URL: https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_windows_amd64.zip
+  VOICES_BASE: https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0
+
+jobs:
+  build:
+    name: Build portable bundle
+    runs-on: windows-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write        # create the draft release
+      id-token: write        # sign the build provenance
+      attestations: write    # publish the attestation
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies (clean environment)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+          pip install pyinstaller
+
+      - name: Download Piper and the English starter voice
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          New-Item -ItemType Directory -Force -Path piper_bin, voices | Out-Null
+
+          Invoke-WebRequest -Uri $env:PIPER_URL -OutFile piper.zip
+          Expand-Archive -Path piper.zip -DestinationPath piper_extracted -Force
+          if (Test-Path "piper_extracted/piper/piper.exe") {
+            Move-Item -Path "piper_extracted/piper/*" -Destination piper_bin -Force
+          } else {
+            Move-Item -Path "piper_extracted/*" -Destination piper_bin -Force
+          }
+          Remove-Item -Path piper.zip, piper_extracted -Recurse -Force
+          Write-Host "piper.exe SHA-256:" (Get-FileHash piper_bin/piper.exe -Algorithm SHA256).Hash
+
+          # Voice files are pinned by SHA-256 so the bundle can only contain these exact models.
+          $voices = @{
+            "en_US-ljspeech-medium.onnx"      = @{ url = "$env:VOICES_BASE/en/en_US/ljspeech/medium/en_US-ljspeech-medium.onnx";      sha = "6f52a751e2349abe7a76735eb09dc1875298c77ea2342ffd2fef79ff81b87f22" }
+            "en_US-ljspeech-medium.onnx.json" = @{ url = "$env:VOICES_BASE/en/en_US/ljspeech/medium/en_US-ljspeech-medium.onnx.json"; sha = "141d612cc0a95ed7efc1ca936b845c2364967f2e9217c5dbfcf69fc4d6c65860" }
+          }
+          foreach ($name in $voices.Keys) {
+            Invoke-WebRequest -Uri $voices[$name].url -OutFile "voices/$name"
+            $actual = (Get-FileHash "voices/$name" -Algorithm SHA256).Hash.ToLower()
+            if ($actual -ne $voices[$name].sha) {
+              throw "SHA-256 mismatch for $name (expected $($voices[$name].sha), got $actual)"
+            }
+            Write-Host "verified $name"
+          }
+
+      - name: Build with PyInstaller
+        run: pyinstaller ReadGoblin.spec --noconfirm --clean
+
+      - name: Add the license files
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          Copy-Item LICENSE, THIRD-PARTY-NOTICES.md -Destination dist/ReadGoblin
+          New-Item -ItemType Directory -Force -Path dist/ReadGoblin/licenses | Out-Null
+          # GPL (eSpeak NG inside piper_bin) and LGPL (Qt for Python, lameenc) texts referenced by the notices.
+          Invoke-WebRequest -Uri https://www.gnu.org/licenses/gpl-3.0.txt -OutFile dist/ReadGoblin/licenses/GPL-3.0.txt
+          Invoke-WebRequest -Uri https://www.gnu.org/licenses/lgpl-3.0.txt -OutFile dist/ReadGoblin/licenses/LGPL-3.0.txt
+          python scripts/collect_licenses.py dist/ReadGoblin/licenses/python-packages.txt
+
+      - name: Check the bundle contents
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          if (-not (Test-Path dist/ReadGoblin/ReadGoblin.exe)) { throw "ReadGoblin.exe was not produced" }
+          foreach ($f in "LICENSE", "THIRD-PARTY-NOTICES.md", "licenses/GPL-3.0.txt", "licenses/LGPL-3.0.txt", "licenses/python-packages.txt") {
+            if (-not (Test-Path "dist/ReadGoblin/$f")) { throw "$f is missing from the bundle" }
+          }
+          $voiceFiles = Get-ChildItem dist/ReadGoblin/_internal/voices -File | Select-Object -ExpandProperty Name | Sort-Object
+          Write-Host "bundled voices:" ($voiceFiles -join ", ")
+          if ($voiceFiles.Count -ne 2) { throw "Expected exactly the 2 files of the English starter voice, found $($voiceFiles.Count)" }
+          if (Test-Path dist/ReadGoblin/_internal/argos_models) { throw "Translation models must not be bundled" }
+
+      - name: Name the archive
+        id: name
+        shell: powershell
+        run: |
+          if ($env:GITHUB_REF_TYPE -eq "tag") { $label = $env:GITHUB_REF_NAME } else { $label = "test-" + $env:GITHUB_SHA.Substring(0,7) }
+          "zip=ReadGoblin-$label-windows-portable-full.zip" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
+      - name: Create the zip and its checksum
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          7z a -tzip -mx=6 "${{ steps.name.outputs.zip }}" ".\dist\ReadGoblin"
+          if ($LASTEXITCODE -ne 0) { throw "7z failed" }
+          $hash = (Get-FileHash "${{ steps.name.outputs.zip }}" -Algorithm SHA256).Hash.ToLower()
+          "$hash  ${{ steps.name.outputs.zip }}" | Out-File -FilePath "${{ steps.name.outputs.zip }}.sha256" -Encoding ascii
+          Write-Host "SHA-256: $hash"
+
+      - name: Attest build provenance
+        # GitHub Free/Pro/Team only support attestations in public repositories: skip while private.
+        if: ${{ !github.event.repository.private }}
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: ${{ steps.name.outputs.zip }}
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: portable-full
+          path: |
+            ${{ steps.name.outputs.zip }}
+            ${{ steps.name.outputs.zip }}.sha256
+          retention-days: 14
+          compression-level: 0
+
+      - name: Create draft release
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          prerelease: true
+          generate_release_notes: true
+          files: |
+            ${{ steps.name.outputs.zip }}
+            ${{ steps.name.outputs.zip }}.sha256

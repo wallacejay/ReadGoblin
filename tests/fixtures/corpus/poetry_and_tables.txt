@@ -1,0 +1,27 @@
+Rima LIII - Gustavo Adolfo Bécquer
+
+Volverán las oscuras golondrinas
+en tu balcón sus nidos a colgar,
+y otra vez con el ala a sus cristales
+jugando llamarán.
+
+Pero aquellas que el vuelo refrenaban
+tu hermosura y mi dicha a contemplar,
+aquellas que aprendieron nuestros nombres...
+¡esas... no volverán!
+
+Volverán las tupidas madreselvas
+de tu jardín las tapias a escalar,
+y otra vez a la tarde aún más hermosas
+sus flores se abrirán.
+
+Parámetro experimental del resonador:
+
+Parámetro        Valor         Unidad
+-------------------------------------
+Frecuencia       5.42          GHz
+Acoplamiento     120.5         MHz
+Disipación       14.2          kHz
+Temperatura      15.0          mK
+
+Estos valores confirman la estabilidad del régimen de acoplamiento fuerte en la cavidad.
